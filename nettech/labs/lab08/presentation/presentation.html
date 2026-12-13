@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ru-RU">
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="pandoc">
+  <meta name="author" content="Глушенок А. А.">
+  <title>Лабораторная работа № 8. Адресация IPv4 и IPv6. Туннелирование IPv6 поверх IPv4</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="https://unpkg.com/reveal.js@^5/dist/reset.css">
+  <link rel="stylesheet" href="https://unpkg.com/reveal.js@^5/dist/reveal.css">
+  <style>
+    .reveal .sourceCode {  /* see #7635 */
+      overflow: visible;
+    }
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="https://unpkg.com/reveal.js@^5/dist/theme/beige.css" id="theme">
+  
+  
+  
+  
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide">
+  <h1 class="title">Лабораторная работа № 8. Адресация IPv4 и IPv6.
+Туннелирование IPv6 поверх IPv4</h1>
+  <p class="subtitle">Презентация</p>
+  <p class="author">Глушенок А. А.</p>
+  <p class="institute">Российский университет дружбы народов, Москва,
+Россия</p>
+  <p class="date">13 декабря 2026</p>
+</section>
+
+<section>
+<section id="информация" class="title-slide slide level1">
+<h1>Информация</h1>
+
+</section>
+<section id="докладчик" class="slide level2">
+<h2>Докладчик</h2>
+<div class="columns" data-align="center">
+<div class="column" style="width:70%;">
+<ul>
+<li>Глушенок Анна Александровна</li>
+<li>Российский университет дружбы народов</li>
+<li>Группа: НПИбд-01-24</li>
+<li>Студенческий билет: 1132246844</li>
+</ul>
+</div><div class="column" style="width:30%;">
+
+</div>
+</div>
+</section>
+<section id="цель-работы" class="slide level2">
+<h2>Цель работы</h2>
+<p>Изучение принципов маршрутизации в IPv4- и IPv6-сетях и принципов
+настройки сетевого оборудования.</p>
+</section>
+<section id="задание" class="slide level2">
+<h2>Задание</h2>
+<p>Заданы две IPv6-сети и IPv4-сеть. Требуется организовать туннель IPv6
+поверх IPv4, позволяющий передавать данные из одной IPv6-сети в другую
+IPv6-сеть через сеть IPv4.</p>
+</section></section>
+<section>
+<section id="выполнение-лабораторной-работы"
+class="title-slide slide level1">
+<h1>Выполнение лабораторной работы</h1>
+
+</section>
+<section id="section" class="slide level2">
+<h2></h2>
+<ol type="1">
+<li>Создаем новый проект в GNS3. Называем его lab8.</li>
+</ol>
+<figure id="fig:000">
+<img data-src="image/0.PNG" style="width:60.0%"
+alt="Figure 1: создание проекта" />
+<figcaption aria-hidden="true">Figure 1: создание проекта</figcaption>
+</figure>
+</section>
+<section id="section-1" class="slide level2">
+<h2></h2>
+<ol start="2" type="1">
+<li>В рабочем пространстве размещаем устройства в соответствии с
+топологией (рис. 8.1).</li>
+</ol>
+<figure id="fig:001">
+<img data-src="image/1.PNG" style="width:60.0%"
+alt="Figure 2: размещение устройств" />
+<figcaption aria-hidden="true">Figure 2: размещение
+устройств</figcaption>
+</figure>
+</section>
+<section id="section-2" class="slide level2">
+<h2></h2>
+<ol start="3" type="1">
+<li>Соединяем устройства и меняем их отображаемые названия.</li>
+</ol>
+<figure id="fig:002">
+<img data-src="image/2.PNG" style="width:60.0%"
+alt="Figure 3: соединение и именование устройств" />
+<figcaption aria-hidden="true">Figure 3: соединение и именование
+устройств</figcaption>
+</figure>
+</section>
+<section id="section-3" class="slide level2">
+<h2></h2>
+<ol start="4" type="1">
+<li>На соединении между первым и третьим маршрутизаторами подключаем
+анализатор трафика.</li>
+</ol>
+<figure id="fig:003">
+<img data-src="image/3.PNG" style="width:60.0%"
+alt="Figure 4: подключение анализатора трафика" />
+<figcaption aria-hidden="true">Figure 4: подключение анализатора
+трафика</figcaption>
+</figure>
+</section>
+<section id="section-4" class="slide level2">
+<h2></h2>
+<ol start="5" type="1">
+<li>Присваиваем IPv6-адреса оконечным устройствам PC1 и PC2.</li>
+</ol>
+<p>PC1-aaglushenok:</p>
+<figure id="fig:004">
+<img data-src="image/4.PNG" style="width:60.0%"
+alt="Figure 5: настройка IPv6 на PC1" />
+<figcaption aria-hidden="true">Figure 5: настройка IPv6 на
+PC1</figcaption>
+</figure>
+</section>
+<section id="section-5" class="slide level2">
+<h2></h2>
+<p>PC2-aaglushenok:</p>
+<figure id="fig:005">
+<img data-src="image/5.PNG" style="width:60.0%"
+alt="Figure 6: настройка IPv6 на PC2" />
+<figcaption aria-hidden="true">Figure 6: настройка IPv6 на
+PC2</figcaption>
+</figure>
+</section>
+<section id="section-6" class="slide level2">
+<h2></h2>
+<ol start="6" type="1">
+<li>Для маршрутизаторов переходим в режим конфигурирования, меняем имя
+устройства и удаляем указание на назначение ip-адреса по dhcp для
+интерфейса eth0.</li>
+</ol>
+<p>msk-aaglushenok-gw-01:</p>
+<figure id="fig:006">
+<img data-src="image/6.PNG" style="width:60.0%"
+alt="Figure 7: настройка имени хоста и отключение DHCP для eth0" />
+<figcaption aria-hidden="true">Figure 7: настройка имени хоста и
+отключение DHCP для eth0</figcaption>
+</figure>
+</section>
+<section id="section-7" class="slide level2">
+<h2></h2>
+<p>msk-aaglushenok-gw-02:</p>
+<figure id="fig:007">
+<img data-src="image/7.PNG" style="width:60.0%"
+alt="Figure 8: настройка имени хоста и отключение DHCP для eth0" />
+<figcaption aria-hidden="true">Figure 8: настройка имени хоста и
+отключение DHCP для eth0</figcaption>
+</figure>
+</section>
+<section id="section-8" class="slide level2">
+<h2></h2>
+<p>msk-aaglushenok-gw-03:</p>
+<figure id="fig:008">
+<img data-src="image/8.PNG" style="width:60.0%"
+alt="Figure 9: настройка имени хоста и отключение DHCP для eth0" />
+<figcaption aria-hidden="true">Figure 9: настройка имени хоста и
+отключение DHCP для eth0</figcaption>
+</figure>
+</section>
+<section id="section-9" class="slide level2">
+<h2></h2>
+<ol start="7" type="1">
+<li>Настраиваем адреса на интерфейсах маршрутизаторов.</li>
+</ol>
+<p>msk-aaglushenok-gw-01:</p>
+<figure id="fig:009">
+<img data-src="image/9.PNG" style="width:60.0%"
+alt="Figure 10: настройка адреса на интерфейсе gw-01" />
+<figcaption aria-hidden="true">Figure 10: настройка адреса на интерфейсе
+gw-01</figcaption>
+</figure>
+</section>
+<section id="section-10" class="slide level2">
+<h2></h2>
+<p>msk-aaglushenok-gw-02:</p>
+<figure id="fig:010">
+<img data-src="image/10.PNG" style="width:60.0%"
+alt="Figure 11: настройка адреса на интерфейсе gw-02" />
+<figcaption aria-hidden="true">Figure 11: настройка адреса на интерфейсе
+gw-02</figcaption>
+</figure>
+</section>
+<section id="section-11" class="slide level2">
+<h2></h2>
+<p>msk-aaglushenok-gw-03:</p>
+<figure id="fig:011">
+<img data-src="image/11.PNG" style="width:60.0%"
+alt="Figure 12: настройка адреса на интерфейсе gw-03" />
+<figcaption aria-hidden="true">Figure 12: настройка адреса на интерфейсе
+gw-03</figcaption>
+</figure>
+</section>
+<section id="section-12" class="slide level2">
+<h2></h2>
+<ol start="8" type="1">
+<li>Убеждаемся, что на PC появились адреса ближайших к ним
+маршрутизаторов (на PC1 виден глобальный адрес <code>1000::a/64</code>,
+принадлежащий сети в которой находится ближайший к нему маршрутизатор
+gw-01; на PC2 виден глобальный адрес <code>1002::a/64</code>,
+принадлежащий сети в которой находится ближайший к нему маршрутизатор
+gw-02).</li>
+</ol>
+<p>PC1-aaglushenok:</p>
+<figure id="fig:012">
+<img data-src="image/12.PNG" style="width:60.0%"
+alt="Figure 13: проверка IPv6-адресов на PC1" />
+<figcaption aria-hidden="true">Figure 13: проверка IPv6-адресов на
+PC1</figcaption>
+</figure>
+</section>
+<section id="section-13" class="slide level2">
+<h2></h2>
+<p>PC2-aaglushenok:</p>
+<figure id="fig:013">
+<img data-src="image/13.PNG" style="width:60.0%"
+alt="Figure 14: проверка IPv6-адресов на PC2" />
+<figcaption aria-hidden="true">Figure 14: проверка IPv6-адресов на
+PC2</figcaption>
+</figure>
+</section>
+<section id="section-14" class="slide level2">
+<h2></h2>
+<ol start="9" type="1">
+<li>Проверяем маршруты с маршрутизатора R1 (трассировка до
+<code>10.0.0.2</code> проходит успешно, а до <code>20.0.0.1</code> и
+<code>20.0.0.2</code> выдает <code>Network is unreachable</code>.
+Поскольку динамическая маршрутизация (RIP) между R1 и R3 еще не
+настроена, R1 не знает маршрута до сети <code>20.0.0.0/8</code> и не
+может достичь адресов <code>20.0.0.1</code> и
+<code>20.0.0.2</code>).</li>
+</ol>
+<figure id="fig:014">
+<img data-src="image/14.PNG" style="width:60.0%"
+alt="Figure 15: проверка маршрутов до настройки RIP" />
+<figcaption aria-hidden="true">Figure 15: проверка маршрутов до
+настройки RIP</figcaption>
+</figure>
+</section>
+<section id="section-15" class="slide level2">
+<h2></h2>
+<ol start="10" type="1">
+<li>Настраиваем маршрутизацию IPv4 по протоколу RIP.</li>
+</ol>
+<p>msk-aaglushenok-gw-01:</p>
+<figure id="fig:015">
+<img data-src="image/15.PNG" style="width:60.0%"
+alt="Figure 16: настройка RIP на gw-01" />
+<figcaption aria-hidden="true">Figure 16: настройка RIP на
+gw-01</figcaption>
+</figure>
+</section>
+<section id="section-16" class="slide level2">
+<h2></h2>
+<p>msk-aaglushenok-gw-02:</p>
+<figure id="fig:016">
+<img data-src="image/16.PNG" style="width:60.0%"
+alt="Figure 17: настройка RIP на gw-02" />
+<figcaption aria-hidden="true">Figure 17: настройка RIP на
+gw-02</figcaption>
+</figure>
+</section>
+<section id="section-17" class="slide level2">
+<h2></h2>
+<p>msk-aaglushenok-gw-03:</p>
+<figure id="fig:017">
+<img data-src="image/17.PNG" style="width:60.0%"
+alt="Figure 18: настройка RIP на gw-03" />
+<figcaption aria-hidden="true">Figure 18: настройка RIP на
+gw-03</figcaption>
+</figure>
+</section>
+<section id="section-18" class="slide level2">
+<h2></h2>
+<ol start="11" type="1">
+<li>Повторно проверяем маршруты с маршрутизатора R1 (трассировка до
+<code>10.0.0.2</code>и <code>20.0.0.1</code> проходит за один хоп, а до
+<code>20.0.0.2</code> — за два хопа (через <code>10.0.0.2</code>, затем
+<code>20.0.0.2</code>). Это подтверждает, что RIP успешно распространил
+маршруты между сетями <code>10.0.0.0/8</code> и
+<code>20.0.0.0/8</code>).</li>
+</ol>
+<figure id="fig:018">
+<img data-src="image/18.PNG" style="width:60.0%"
+alt="Figure 19: проверка маршрутов после настройки RIP" />
+<figcaption aria-hidden="true">Figure 19: проверка маршрутов после
+настройки RIP</figcaption>
+</figure>
+</section>
+<section id="section-19" class="slide level2">
+<h2></h2>
+<ol start="12" type="1">
+<li>Создаем туннель IPv6 поверх IPv4.</li>
+</ol>
+<p>msk-aaglushenok-gw-01:</p>
+<figure id="fig:019">
+<img data-src="image/19.PNG" style="width:60.0%"
+alt="Figure 20: создание туннеля tun0 на gw-01" />
+<figcaption aria-hidden="true">Figure 20: создание туннеля tun0 на
+gw-01</figcaption>
+</figure>
+</section>
+<section id="section-20" class="slide level2">
+<h2></h2>
+<p>msk-aaglushenok-gw-02:</p>
+<figure id="fig:020">
+<img data-src="image/20.PNG" style="width:60.0%"
+alt="Figure 21: создание туннеля tun0 на gw-02" />
+<figcaption aria-hidden="true">Figure 21: создание туннеля tun0 на
+gw-02</figcaption>
+</figure>
+</section>
+<section id="section-21" class="slide level2">
+<h2></h2>
+<p>Проверяем состояние туннеля: интерфейс <code>tun0</code> имеет адрес
+<code>1001::1/64</code> и находится в состоянии up/up. Это подтверждает,
+что туннельный интерфейс успешно создан и активирован на локальной
+стороне.</p>
+<figure id="fig:021">
+<img data-src="image/21.PNG" style="width:60.0%"
+alt="Figure 22: проверка состояния туннеля" />
+<figcaption aria-hidden="true">Figure 22: проверка состояния
+туннеля</figcaption>
+</figure>
+</section>
+<section id="section-22" class="slide level2">
+<h2></h2>
+<ol start="13" type="1">
+<li>Настраиваем статическую маршрутизацию IPv6: gw-01 направляет пакеты
+в сеть <code>1002::/64</code> через туннельный адрес
+<code>1001::2</code>, а gw-02 — в сеть <code>1000::/64</code> через
+<code>1001::1</code>.</li>
+</ol>
+<p>msk-aaglushenok-gw-01:</p>
+<figure id="fig:022">
+<img data-src="image/22.PNG" style="width:60.0%"
+alt="Figure 23: настройка статического маршрута IPv6 на gw-01" />
+<figcaption aria-hidden="true">Figure 23: настройка статического
+маршрута IPv6 на gw-01</figcaption>
+</figure>
+</section>
+<section id="section-23" class="slide level2">
+<h2></h2>
+<p>msk-aaglushenok-gw-02:</p>
+<figure id="fig:023">
+<img data-src="image/23.PNG" style="width:60.0%"
+alt="Figure 24: настройка статического маршрута IPv6 на gw-02" />
+<figcaption aria-hidden="true">Figure 24: настройка статического
+маршрута IPv6 на gw-02</figcaption>
+</figure>
+</section>
+<section id="section-24" class="slide level2">
+<h2></h2>
+<ol start="14" type="1">
+<li>Проверяем доступность оконечных устройств.</li>
+</ol>
+<p>С PC1 пингуем PC2 и определяем путь следования пакетов (пакеты
+доходят успешно, путь следования: PC1 → gw-01 → туннель (1001::1 →
+1001::2) → gw-02 → PC2. Второй хоп трассировки (<code>1001::2</code>) —
+это туннельный адрес удаленной стороны (gw-02), что подтверждает
+прохождение трафика через туннель).</p>
+<figure id="fig:024">
+<img data-src="image/24.PNG" style="width:60.0%"
+alt="Figure 25: пинг и трассировка с PC1 до PC2" />
+<figcaption aria-hidden="true">Figure 25: пинг и трассировка с PC1 до
+PC2</figcaption>
+</figure>
+</section>
+<section id="section-25" class="slide level2">
+<h2></h2>
+<p>С PC2 пингуем PC1 и определяем путь следования пакетов (пакеты
+доходят успешно, путь следования: PC2 → gw-02 → туннель (1001::2 →
+1001::1) → gw-01 → PC1. Второй хоп трассировки (<code>1001::1</code>) —
+это туннельный адрес удаленной стороны (gw-01), что подтверждает
+прохождение трафика через туннель в обратном направлении).</p>
+<figure id="fig:025">
+<img data-src="image/25.PNG" style="width:60.0%"
+alt="Figure 26: пинг и трассировка с PC2 до PC1" />
+<figcaption aria-hidden="true">Figure 26: пинг и трассировка с PC2 до
+PC1</figcaption>
+</figure>
+</section>
+<section id="section-26" class="slide level2">
+<h2></h2>
+<p>Анализируем захваченный трафик в Wireshark. Видим, что IPv6-пакет от
+PC1 (<code>1000::a</code>) к PC2 (<code>1002::a</code>) инкапсулирован в
+IPv4-пакет с адресами <code>10.0.0.1</code> и <code>10.0.0.2</code> и
+номером протокола 41. Это подтверждает, что IPv6-трафик успешно
+передается через IPv4-сеть по туннелю.</p>
+<figure id="fig:026">
+<img data-src="image/26.PNG" style="width:60.0%"
+alt="Figure 27: анализ трафика туннеля в Wireshark" />
+<figcaption aria-hidden="true">Figure 27: анализ трафика туннеля в
+Wireshark</figcaption>
+</figure>
+</section></section>
+<section>
+<section id="выводы" class="title-slide slide level1">
+<h1>Выводы</h1>
+
+</section>
+<section id="выводы-1" class="slide level2">
+<h2>Выводы</h2>
+<p>В ходе выполнения лабораторной работы № 8 мне удалось изучить
+принципы маршрутизации в IPv4- и IPv6-сетях и принципы настройки
+сетевого оборудования.</p>
+</section></section>
+<section>
+<section id="список-литературы" class="title-slide slide level1">
+<h1>Список литературы</h1>
+
+</section>
+<section id="список-литературы-1" class="slide level2">
+<h2>Список литературы</h2>
+<ol type="1">
+<li><p>IETF. RFC 4213: Basic Transition Mechanisms for IPv6 Hosts and
+Routers [Электронный ресурс]. — URL:
+https://datatracker.ietf.org/doc/html/rfc4213 (дата обращения:
+13.12.2026).</p></li>
+<li><p>IETF. RFC 2893: Transition Mechanisms for IPv6 Hosts and Routers
+[Электронный ресурс]. — URL:
+https://datatracker.ietf.org/doc/html/rfc2893 (дата обращения:
+13.12.2026).</p></li>
+<li><p>IETF. RFC 2473: Generic Packet Tunneling in IPv6 Specification
+[Электронный ресурс]. — URL:
+https://datatracker.ietf.org/doc/html/rfc2473 (дата обращения:
+13.12.2026).</p></li>
+<li><p>VyOS Documentation. Tunnel [Электронный ресурс]. — URL:
+https://docs.vyos.io/en/latest/configuration/interfaces/tunnel.html
+(дата обращения: 13.12.2026).</p></li>
+</ol>
+</section></section>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/reveal.js@^5/dist/reveal.js"></script>
+
+  <!-- reveal.js plugins -->
+  <script src="https://unpkg.com/reveal.js@^5/plugin/notes/notes.js"></script>
+  <script src="https://unpkg.com/reveal.js@^5/plugin/search/search.js"></script>
+  <script src="https://unpkg.com/reveal.js@^5/plugin/zoom/zoom.js"></script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+        // Display controls in the bottom right corner
+        controls: true,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: true,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'bottom-right',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: false,
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: false,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: true,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'default',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: true,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'slide',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'fade',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // reveal.js plugins
+        plugins: [
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    </body>
+</html>
